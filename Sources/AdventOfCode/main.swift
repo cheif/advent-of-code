@@ -3,6 +3,7 @@ import AOC2022
 import AOC2023
 import AOC2024
 import AOC2025
+import AOC2026
 import Foundation
 import Shared
 
@@ -135,6 +136,18 @@ public func solution(year: Int, day: Int) -> (any SolutionProtocol)? {
     case (2025, 10): return AOC2025.day10
     case (2025, 11): return AOC2025.day11
     case (2025, 12): return AOC2025.day12
+    case (2026, 1): return AOC2026.day1
+    // case (2026, 2): return AOC2026.day2
+    // case (2026, 3): return AOC2026.day3
+    // case (2026, 4): return AOC2026.day4
+    // case (2026, 5): return AOC2026.day5
+    // case (2026, 6): return AOC2026.day6
+    // case (2026, 7): return AOC2026.day7
+    // case (2026, 8): return AOC2026.day8
+    // case (2026, 9): return AOC2026.day9
+    // case (2026, 10): return AOC2026.day10
+    // case (2026, 11): return AOC2026.day11
+    // case (2026, 12): return AOC2026.day12
     default: return nil
     }
 }

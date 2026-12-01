@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.3
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -21,6 +21,7 @@ let package = Package(
                 "AOC2023",
                 "AOC2024",
                 "AOC2025",
+                "AOC2026",
             ]
         ),
         .target(
@@ -87,6 +88,22 @@ let package = Package(
             name: "AOC2025Tests",
             dependencies: [
                 "AOC2025"
+            ]
+        ),
+        .target(
+            name: "AOC2026",
+            dependencies: [
+                "Shared",
+                .product(name: "Algorithms", package: "swift-algorithms"),
+            ],
+            resources: [
+                .process("Resources")
+            ]
+        ),
+        .testTarget(
+            name: "AOC2026Tests",
+            dependencies: [
+                "AOC2026"
             ]
         ),
         .target(name: "Shared"),
