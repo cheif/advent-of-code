@@ -61,3 +61,22 @@ struct Day1 {
                     """) == 193050)
     }
 }
+
+@Suite
+struct Day2 {
+    @Test
+    func p1() {
+        #expect(day2.part1(input: "obbvb") == 16)
+        #expect(day2.part1(input: "roygbv") == 11)
+        #expect(day2.part1(input: "vbgyor") == 30)
+        #expect(day2.part1(input: "vvvvvv") == 35)
+    }
+
+    @Test
+    func p2() {
+        #expect(day2.part2(input: "rybryb") == 32)
+        #expect(day2.part2(input: "vrvbvg") == 33)
+        #expect(day2.part2(input: "groovyyoyo") == 55)
+        #expect(day2.part2(input: "roygbvroygbvroygbv") == 103)
+    }
+}
