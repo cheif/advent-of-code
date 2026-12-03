@@ -80,3 +80,50 @@ struct Day2 {
         #expect(day2.part2(input: "roygbvroygbvroygbv") == 103)
     }
 }
+
+@Suite
+struct Day3 {
+    @Test
+    func p1() {
+        #expect(
+        day3.part1(input: """
+            #...#
+            .....
+            .....
+            .....
+            #...#
+            """) == 1)
+        #expect(
+        day3.part1(input: """
+            #.#.#
+            .....
+            #.#.#
+            .....
+            #.#.#
+            """) == 5)
+    }
+
+    @Test
+        func p2() {
+        #expect(
+        day3.part2(input: """
+            ..#....
+            ....#..
+            .#....#
+            ...#...
+            #....#.
+            ..#....
+            ....#..
+            """) == 6)
+        #expect(
+        day3.part2(input: """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            """) == 196)
+    }
+}
