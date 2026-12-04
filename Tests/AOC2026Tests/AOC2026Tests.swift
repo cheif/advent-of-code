@@ -127,3 +127,40 @@ struct Day3 {
             """) == 196)
     }
 }
+
+@Suite
+struct Day4 {
+    @Test
+    func p1() {
+        #expect(
+        day4.part1(input: """
+            rgbrgbrgbr
+            ?rv
+            o??v???y
+            ??bg?v??
+            ??b?????
+            ???
+            """) == 16)
+    }
+
+    @Test
+        func p2() {
+        #expect(
+        day4.part2(input: """
+            rro??
+            ?g
+            ?g???
+            ??r?????
+            ??g?
+            ??
+            yy?v?o
+            ???v
+            b?g??
+            ?y??v?or
+            ????r?o
+            ??
+            ?????
+            ?r??v?r
+            """) == 16)
+    }
+}
