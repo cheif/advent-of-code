@@ -15,11 +15,11 @@ private func part2(input: String) -> Int {
 private func costToReprintLine(line: [Character]) -> Int {
     let candidateLengths = (0..<line.count).map { $0 + 1 }
     return candidateLengths.first(where: { length in
-        let chunked = Array(line.chunks(ofCount: length).map { Array($0) })
+        let chunked = line.chunks(ofCount: length)
         let offsets = 0..<length
         let isMatching = offsets.allSatisfy { offset in 
-            let chars = Array(chunked.compactMap { $0[safe: offset] }.filter { $0 != "?" }.uniqued())
-            return chars.count <= 1
+            let chars = chunked.compactMap { $0[safe: $0.startIndex + offset] }.uniqued()
+            return chars.count(where: { $0 != "?" }) <= 1
         }
         return isMatching
     })!
