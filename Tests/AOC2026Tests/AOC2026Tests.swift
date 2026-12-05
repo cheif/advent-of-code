@@ -164,3 +164,16 @@ struct Day4 {
             """) == 16)
     }
 }
+
+@Suite
+struct Day5 {
+    @Test
+    func p1() {
+        #expect(day5.part1(input: "[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268)
+    }
+
+    @Test
+        func p2() {
+        #expect(day5.part2(input: "[9] [*9] [/2] [1->9] [oct] [bksp]") == 35332647)
+    }
+}
