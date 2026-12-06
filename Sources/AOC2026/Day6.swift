@@ -86,20 +86,6 @@ private extension Grid<Int> {
         self.init(data: points)
     }
 
-    /// Flip the X/Y axis of the Grid.
-    func flipXY() -> Grid {
-        Self(data: data.map { point in 
-            Point(x: point.y, y: point.x, val: point.val)
-        })
-    }
-
-    /// Rotate Grid.
-    func rotate() -> Grid {
-        Self(data: data.map { point in 
-            Point(x: point.y, y: yRange.max()! - point.x, val: point.val)
-        })
-    }
-
     func transposeToMatch(point: Point) -> Grid {
         let current = data.first(where: { $0.val == point.val })!
         let xDiff = point.x - current.x
