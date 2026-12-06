@@ -188,3 +188,37 @@ struct Day5 {
         #expect(solution.part2(input: "[9] [*9] [/2] [1->9] [oct] [bksp]") == 35_332_647)
     }
 }
+
+@Suite
+struct Day6 {
+    let solution = day6
+    @Test
+    func p1() {
+        #expect(
+            solution.part1(
+                input: """
+                    7-8
+                    6-9,8
+                    1-4,6
+                    5-7,6,2
+                    9-2,4
+                    3-1
+                    8-3
+                    """) == "6")
+    }
+
+    @Test
+    func p2() {
+        #expect(
+            solution.part2(
+                input: """
+                    7-8
+                    6-9,8
+                    1-4,6
+                    5-7,6,2
+                    9-2,4
+                    3-1
+                    8-3
+                    """) == "12,22")
+    }
+}
