@@ -191,20 +191,6 @@ public struct Grid<V>: Sendable, Hashable where V: Equatable, V: Hashable, V: Se
             self.points[position]
         }
     }
-
-    /// Flip the X/Y axis of the Grid.
-    func flipXY() -> Grid {
-        Self(data: data.map { point in
-            Point(x: point.y, y: point.x, val: point.val)
-        })
-    }
-
-    /// Rotate Grid.
-    func rotate() -> Grid {
-        Self(data: data.map { point in
-            Point(x: point.y, y: yRange.max()! - point.x, val: point.val)
-        })
-    }
 }
 
 extension Grid {
