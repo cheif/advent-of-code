@@ -250,3 +250,29 @@ struct Day7 {
                     """) == "")
     }
 }
+
+@Suite
+struct Day8 {
+    let solution = day8
+    @Test
+    func p1() {
+        #expect(
+            solution.part1(
+                input: """
+                    Seed: abcde
+                    Password start: 60
+                    Password length: 8
+                    """) == "dceacbed")
+    }
+
+    @Test
+    func p2() {
+        #expect(
+            solution.part2(
+                input: """
+                    Seed: abcde
+                    Password start: 60
+                    Password length: 8
+                    """) == "edebcaac")
+    }
+}
