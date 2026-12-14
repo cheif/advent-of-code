@@ -1,4 +1,4 @@
-import CryptoKit
+import Crypto
 import Foundation
 
 public func zip3<A, B, C>(_ a: some Sequence<A>, _ b: some Sequence<B>, _ c: some Sequence<C>)

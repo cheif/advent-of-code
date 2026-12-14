@@ -1,4 +1,4 @@
-import CryptoKit
+import Crypto
 import Shared
 
 private func part1(input: String) -> String {

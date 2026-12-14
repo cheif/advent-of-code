@@ -9,7 +9,8 @@ let package = Package(
         .macOS(.v15)
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0")
+        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0"),
+        .package(url: "https://github.com/apple/swift-crypto", from: "1.0.0"),
     ],
     targets: [
         .executableTarget(
@@ -106,7 +107,12 @@ let package = Package(
                 "AOC2026"
             ]
         ),
-        .target(name: "Shared"),
+        .target(
+            name: "Shared",
+            dependencies: [
+                .product(name: "Crypto", package: "swift-crypto"),
+            ]
+        ),
         .testTarget(
             name: "AdventOfCodeTests",
             dependencies: [
