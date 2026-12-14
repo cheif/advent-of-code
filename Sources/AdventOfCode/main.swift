@@ -146,7 +146,7 @@ public func solution(year: Int, day: Int) -> (any SolutionProtocol)? {
     case (2026, 8): return AOC2026.day8
     // case (2026, 9): return AOC2026.day9
     case (2026, 10): return AOC2026.day10
-    // case (2026, 11): return AOC2026.day11
+    case (2026, 11): return AOC2026.day11
     // case (2026, 12): return AOC2026.day12
     default: return nil
     }
