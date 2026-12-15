@@ -7,7 +7,24 @@ private func part1(input: String) -> Int {
 }
 
 private func part2(input: String) -> Int {
-    return 0
+    let instructions = parse(input: input)
+    let inputs = instructions.reversed().reductions(Set([2026])) { outputs, instruction in
+        let inputs = outputs.flatMap { instruction.inputsThatGive(output: $0) }
+        print(instruction, inputs.count)
+        return Set(inputs)
+    }
+    // let naive = (0..<1000).filter { instructions.run(acc: $0) == 2026 }
+    // let test = instructions.reductions(Set(naive)) { inputs, instruction in 
+    //     let outputs = inputs.map { instruction.run(input: $0) }
+    //     return Set(outputs)
+    // }
+    // for (i, input, i2) in zip3([Instruction.add(0, nil)] + instructions.reversed(), inputs, test.reversed()) {
+    //     print(i)
+    //     print(input.sorted())
+    //     print(i2.sorted())
+    //     print("")
+    // }
+    return inputs.last!.count
 }
 
 private func parse(input: String) -> [Instruction] {
@@ -19,25 +36,63 @@ private extension Collection<Instruction> {
         guard let instruction = self.first else {
             return acc
         }
-        let new: Int
-        switch instruction {
-            case .add(let int, let condition) where condition.fulfilled(by: acc):
-                new = (acc + int)
-            case .sub(let int, let condition) where condition.fulfilled(by: acc):
-                new = (int - acc)
-            default:
-                new = acc
-        }
-        return self.dropFirst().run(acc: new)
+        return self.dropFirst().run(acc: instruction.run(input: acc))
     }
 }
 
 private extension Instruction.Condition? {
     func fulfilled(by acc: Int) -> Bool {
+        self.map { $0.fulfilled(by: acc) } ?? true
+    }
+}
+
+private extension Instruction.Condition {
+    func fulfilled(by acc: Int) -> Bool {
         switch self {
-            case .none: true
             case .lt(let int): acc < int
             case .gt(let int): acc > int
+        }
+    }
+}
+
+private extension Instruction {
+    func inputsThatGive(output: Int) -> Set<Int> {
+        switch self {
+            case .add(let int, .none):
+                return Set([output - int])
+            case .sub(let int, .none):
+                return Set([int - output])
+            case .add(let int, .some(let condition)):
+                let input = output - int
+                var res = Set<Int>()
+                if condition.fulfilled(by: input) {
+                    res.update(with: input)
+                } 
+                if !condition.fulfilled(by: output) {
+                    res.update(with: output)
+                }
+                return res
+            case .sub(let int, let condition):
+                let input = int - output
+                var res = Set<Int>()
+                if condition.fulfilled(by: input) {
+                    res.update(with: input)
+                } 
+                if !condition.fulfilled(by: output) {
+                    res.update(with: output)
+                }
+                return res
+        }
+    }
+
+    func run(input: Int) -> Int {
+        switch self {
+            case .add(let int, let condition) where condition.fulfilled(by: input):
+                return input + int
+            case .sub(let int, let condition) where condition.fulfilled(by: input):
+                return int - input
+            default:
+                return input
         }
     }
 }

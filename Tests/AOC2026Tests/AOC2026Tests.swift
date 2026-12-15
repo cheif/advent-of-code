@@ -346,6 +346,6 @@ struct Day11 {
     @Test
     func p2() {
         #expect(
-            solution.part2(input: input) == 0)
+            solution.part2(input: input) == 40)
     }
 }
