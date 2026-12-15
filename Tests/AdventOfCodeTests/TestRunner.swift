@@ -1,5 +1,6 @@
 import AdventOfCode
 import Shared
+#if os(Darwin)
 import XCTest
 
 extension TestableSolution {
@@ -68,3 +69,4 @@ private func addMethod(testCase: XCTestCase.Type, name: String, block: @escaping
     class_addMethod(cls, sel, imp, "d@:")
     return testCase.init(selector: sel)
 }
+#endif
