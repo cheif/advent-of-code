@@ -81,25 +81,6 @@ private extension Grid<Character> {
         // print(presses!.count)
         return presses!.count - 1
     }
-
-    func distancesToEnd() -> [Int] {
-        let starts = data.filter { $0.val == "@" }.map(\.position)
-        let ends = data.filter { $0.val == "S" }.map(\.position)
-        func distanceToClosestEnd(_ position: Position) -> Int {
-            ends.map { $0.distance(to: position) }.min()!
-        }
-        return starts.map(distanceToClosestEnd)
-    }
-
-    func isFinished() -> Bool {
-        distancesToEnd().allSatisfy { $0 == 0 }
-    }
-
-    func moveRobots(direction: Direction) -> Self {
-        let robots = data.filter { $0.val == "@" }
-        let moved = robots.map { $0.move(in: direction) }
-        return Self(data: data.filter { !robots.contains($0) }.union(moved))
-    }
 }
 
 public let day10 = Solution(
