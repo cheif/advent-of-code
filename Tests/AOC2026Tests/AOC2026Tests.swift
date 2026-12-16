@@ -278,6 +278,44 @@ struct Day8 {
 }
 
 @Suite
+struct Day9 {
+    let solution = day9
+    let input = """
+    ...#..
+    ......
+    F...F.
+    L..7..
+    ......
+    ...#..
+    """
+    let input2 = """
+    ..........
+    .|.F..|...
+    ..|....-..
+    ...L.F-..J
+    L...#...-.
+    .....-...|
+    ..7#L..|..
+    |.........
+    ..||..-.-.
+    ..........
+    """
+    @Test
+    func p1() {
+        #expect(solution.part1(input: input) == 290521)
+        #expect(solution.part1(input: input2) == 1853455)
+    }
+
+    @Test
+    func p2() {
+        #expect(
+            solution.part2(
+                input: """
+                    """) == 0)
+    }
+}
+
+@Suite
 struct Day10 {
     let solution = day10
     let input = """

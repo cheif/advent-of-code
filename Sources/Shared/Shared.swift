@@ -269,7 +269,7 @@ extension GridRegion {
     }
 }
 
-public enum Direction: Int, CaseIterable {
+public enum Direction: Int, CaseIterable, Sendable {
     case right, down, left, up
 }
 
